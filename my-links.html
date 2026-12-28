@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My links · inspocult</title>
-<meta name="theme-color" content="#1a1710">
+<meta name="theme-color" content="#1c1a14">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="my-links.css?v=2026-12-28b">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="my-links.css?v=2026-12-28c">
 </head>
 <body>
 <header>
@@ -16,13 +16,20 @@
   <nav><a href="template-studio.html">Studio</a><a href="template-studio.html#planner">Planner</a><a href="template-studio.html#inspo">Inspo</a><a href="template-studio.html#notes">Notes</a><a class="on" aria-current="page" href="my-links.html">My links</a></nav>
   <button type="button" id="authBtn" class="ghost">Log in</button>
 </header>
+<div class="p-head">
+<h1>My links<small>one link for everything</small></h1>
+<div class="bar">
+  <span id="status" role="status"></span>
+  <button type="button" class="ghost only-small" id="pvToggle">Preview</button>
+  <button type="button" class="ghost" id="copyBtn" hidden>Copy link</button>
+  <button type="button" class="main" id="saveBtn">Save my page</button>
+</div>
+</div>
 <div class="cols">
   <div class="controls">
-    <h1>One link for everything</h1>
-    <p class="sub">Put this link in your bio. It opens a page with all your other links.</p>
-
     <section>
       <h2>Your link</h2>
+      <p class="hint">Put this link in your bio. It opens a page with all your other links.</p>
       <label class="addr" for="uname"><span id="addrHost"></span><input id="uname" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="pick-a-name"></label>
       <p class="hint" id="nameMsg" role="status">3 to 30 letters or numbers. You can use - and _ in the middle.</p>
       <label class="check"><input type="checkbox" id="published" checked> Page is public</label>
@@ -85,12 +92,6 @@
   </div>
 
   <aside id="aside"><div class="phone"><iframe id="pv" src="/me/#preview" title="Preview of your page"></iframe></div></aside>
-</div>
-<div class="bar">
-  <span id="status" role="status"></span>
-  <button type="button" class="ghost only-small" id="pvToggle">Preview</button>
-  <button type="button" class="ghost" id="copyBtn" hidden>Copy link</button>
-  <button type="button" class="main" id="saveBtn">Save my page</button>
 </div>
 
 <dialog id="login">
