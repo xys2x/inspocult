@@ -9,7 +9,7 @@ const BUCKET = 'link-images', DRAFT = 'inspocult-links-draft';
 const $ = id => document.getElementById(id);
 const uid = () => 'l' + Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, '0')).join('');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const pageUrl = name => location.origin + '/me/?' + name;
+const pageUrl = name => location.origin + '/me/?u=' + name;
 
 const T = (name, bg1, bg2, pattern, patColor, text, btn, btnText, shape, btnStyle, fontH, fontB) => ({ name, bg1, bg2, pattern, patColor, text, btn, btnText, shape, btnStyle, fontH, fontB });
 const THEMES = [
@@ -134,7 +134,7 @@ function fixSocial(k, u){ u = u.trim(); if(!u) return ''; const base = SOCIAL[k]
 const okUrl = u => { try{ const x = new URL(u); return x.protocol === 'mailto:' || x.protocol === 'tel:' || /\.[a-z0-9-]{2,}$/i.test(x.hostname); }catch(e){ return false; } };
 
 // ---------- name ----------
-$('addrHost').textContent = location.host + '/me/?';
+$('addrHost').textContent = location.host + '/me/?u=';
 let nameT;
 $('uname').oninput = e => { const v = e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ''); if(v !== e.target.value) e.target.value = v; changed(false); clearTimeout(nameT); nameMsg('3 to 30 letters or numbers. You can use - and _ in the middle.'); if(v.length > 2) nameT = setTimeout(checkName, 450); };
 function nameMsg(t, c){ $('nameMsg').textContent = t; $('nameMsg').className = 'hint ' + (c || ''); }
