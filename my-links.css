@@ -56,12 +56,23 @@ textarea{ resize:vertical; } ::placeholder{ color:#8d866f; }
 .stkrow{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:7px 0; } .stkrow > span{ font-size:26px; width:38px; } .stkrow img{ width:36px; height:36px; object-fit:contain; display:block; } .stkrow .ghost{ margin-left:auto; }
 .stat{ position:relative; display:flex; justify-content:space-between; gap:12px; padding:9px 12px; margin-bottom:5px; } .stat::before{ content:''; position:absolute; inset:0 auto 0 0; width:var(--w); background:#3a3420; border-radius:7px; } .stat *{ position:relative; overflow-wrap:anywhere; } .stat b{ font-variant-numeric:tabular-nums; }
 aside{ position:sticky; top:151px; align-self:start; }
-.phone{ width:100%; height:min(740px, calc(100vh - 175px)); border:9px solid #0f0c07; border-radius:42px; overflow:hidden; background:#0f0c07; } .phone iframe{ width:100%; height:100%; border:0; border-radius:33px; background:#fff; }
+.phone{ width:100%; height:min(740px, calc(100vh - 303px)); border:9px solid #0f0c07; border-radius:42px; overflow:hidden; background:#0f0c07; } .phone iframe{ width:100%; height:100%; border:0; border-radius:33px; background:#fff; }
 .bar{ flex:1; min-width:0; display:flex; align-items:center; justify-content:flex-end; gap:8px; } #status{ margin-right:auto; font:11px/1.4 var(--mono); color:var(--mut); min-width:0; }
 dialog{ background:var(--panel); color:var(--paper); border:1px solid var(--line); border-radius:14px; padding:26px; width:min(400px, calc(100vw - 32px)); } dialog::backdrop{ background:rgba(10,8,4,.7); } dialog .main{ width:100%; min-height:42px; } .linkish{ display:block; background:none; border:0; color:var(--gold); padding:9px 0 0; font-size:14px; text-align:left; text-decoration:underline; }
+/* ad: always in view at the bottom on laptops (like the Studio); at the end of the page on phones, away from the Save bar */
+.site-ad-bar{ display:flex; flex-direction:column; align-items:center; gap:4px; padding:8px 12px 10px; border-top:1px solid #332f22; background:#1c1a14; }
+.site-ad-label{ font-family:'IBM Plex Mono', monospace; font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:#5a5442; }
+.site-ad-box{ position:relative; display:flex; align-items:center; justify-content:center; max-width:100%; outline:1px dashed #3d3826; outline-offset:-1px; border-radius:6px; overflow:hidden; }
+.site-ad-box, .site-ad{ width:728px; height:90px; }
+.site-ad{ display:inline-block; position:relative; z-index:1; flex-shrink:0; }
+.site-ad-ph{ position:absolute; font-family:'IBM Plex Mono', monospace; font-size:10px; color:#4a4533; letter-spacing:.06em; pointer-events:none; }
+.site-ad-box:has(.site-ad[data-ad-status="filled"]) .site-ad-ph{ display:none; }
+.site-ad-box:has(.site-ad[data-ad-status="filled"]){ outline-color:transparent; }
+@media (max-width:760px){ .site-ad-box, .site-ad{ width:320px; height:50px; } .site-ad-bar{ padding:5px 8px 6px; } }
+.site-ad-bar{ position:sticky; bottom:0; z-index:10; }
 .only-small{ display:none; }
 @media (max-width:960px){
-  body{ padding-bottom:64px; }
+  body{ padding-bottom:64px; } .site-ad-bar{ position:static; margin-bottom:14px; border-bottom:1px solid #332f22; }
   header{ position:static; height:auto; flex-wrap:wrap; padding:10px 12px; gap:8px 12px; } header nav{ order:3; width:100%; } header nav a{ flex:1 1 auto; text-align:center; padding:10px 4px; font-size:10.5px; letter-spacing:.02em; } .acct{ margin-left:auto; } #authBtn{ padding:8px 11px; } .acct-chip{ width:36px; height:36px; }
   .p-head{ position:static; min-height:0; padding:12px 16px; }
   .cols{ grid-template-columns:minmax(0,1fr); padding:14px 12px; } section{ padding:16px 14px; }
