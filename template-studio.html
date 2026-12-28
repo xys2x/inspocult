@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="inspocult">
-<!-- AdSense publisher ID: ca-pub-4805663093054929 (real). The data-ad-slot
+<!-- AdSense publisher ID: ca-pub-5346858591786533 (real). The data-ad-slot
      values further down are still placeholders until AdSense gives real slot IDs. -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4805663093054929" crossorigin="anonymous"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5346858591786533" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="planner.css?v=2026-11-19b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Pacifico&family=Playfair+Display:wght@400;600;700&family=Bebas+Neue&family=Caveat:wght@500;700&family=DM+Serif+Display&family=Space+Grotesk:wght@400;500;600;700&family=Anton&family=Abril+Fatface&family=Lobster&family=Dancing+Script:wght@500;700&family=Fredoka:wght@400;500;600;700&family=Archivo+Black&family=Courier+Prime:wght@400;700&family=Yellowtail&family=Josefin+Sans:wght@400;500;600;700&family=Great+Vibes&family=Italianno&family=Chewy&family=Patrick+Hand&family=Press+Start+2P&family=VT323&family=Kalam:wght@400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
@@ -256,6 +256,8 @@
 /* ---------- frame size in the right bar ---------- */
   #right select#aspect{ width:100%; }
   /* ---------- undo / redo / clear in the top bar ---------- */
+  .getapp-btn{ border-color:var(--brand-pink); color:var(--brand-pink); font-weight:600; }
+  .getapp-btn:hover{ background:rgba(255,209,220,.12); border-color:#ffe0e8; color:#ffe0e8; }
   #historyBar{ gap:6px; }
   #historyBar .hist-btn{ background:var(--gold); color:#3a2f0b; border-color:var(--gold); font-weight:700; font-size:11.5px; padding:7px 12px; }
   #historyBar .hist-btn:hover:not(:disabled){ background:var(--gold-dim); border-color:var(--gold-dim); color:#3a2f0b; }
@@ -376,6 +378,7 @@
   <div id="topbar">
     <a id="brand" href="index.html" title="Back to the inspocult home page"><span class="dot"></span>inspocult <small>easy template studio</small></a>
     <div id="trialBadge" class="top-group" style="display:none;"></div>
+    <button type="button" class="btn small getapp-btn" data-getapp hidden title="Install inspocult on this phone or computer — free">⬇ Get the app</button>
     <div class="spacer"></div>
     <div class="top-group studio-only" id="historyBar">
       <button class="btn small hist-btn" id="undoBtn" title="Undo (⌘Z)" disabled>↶ Undo</button>
@@ -519,7 +522,7 @@
   <div class="site-ad-bar" id="siteAdBar">
     <div class="site-ad-label">Advertisement</div>
     <div class="site-ad-box"><span class="site-ad-ph">Ad space</span>
-      <ins class="adsbygoogle site-ad" data-ad-client="ca-pub-4805663093054929" data-ad-slot="0000000002"></ins>
+      <ins class="adsbygoogle site-ad" data-ad-client="ca-pub-5346858591786533" data-ad-slot="0000000002"></ins>
     </div>
   </div>
 </div>
@@ -4127,7 +4130,16 @@ function setExportingUI(on){
   ['expPng','expJpg','expGif','expMp4'].forEach(id=>document.getElementById(id).disabled = on);
 }
 
+const EXT_MIME = { png:'image/png', jpg:'image/jpeg', jpeg:'image/jpeg', gif:'image/gif', mp4:'video/mp4', webm:'video/webm', mov:'video/quicktime', zip:'application/zip' };
 function download(url, filename){
+  // installed on iPhone: links can't download there, so offer the Save / Share sheet instead
+  if(window.inspocultApp && inspocultApp.standalone && inspocultApp.isIOS && window.inspocultSaveSheet){
+    fetch(url).then(r => r.blob()).then(b => {
+      const ext = (filename.split('.').pop() || '').toLowerCase();
+      inspocultSaveSheet([new File([b], filename, { type: b.type || EXT_MIME[ext] || 'application/octet-stream' })]);
+    });
+    return;
+  }
   const a = document.createElement('a');
   a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
 }
@@ -4544,6 +4556,7 @@ function exportAllSlides(kind){
           setStatus(`${files.length} slides ready${mix} — pick “Save Images” to put them in Photos.`);
         }catch(err){
           if(err && err.name==='AbortError') setStatus('Cancelled.');
+          else if(window.inspocultSaveSheet){ inspocultSaveSheet(asFiles, { title:`${files.length} slides ready ✓` }); setStatus(`${files.length} slides ready${mix} — tap Save.`); }
           else { download(URL.createObjectURL(makeZip(files)), 'inspocult-carousel.zip'); setStatus(`${files.length} slides saved as a ZIP${mix}.`); }
         }
         return;
@@ -4753,6 +4766,7 @@ if('serviceWorker' in navigator){
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
+<script src="get-app.js?v=2026-11-19a"></script>
 <script src="planner.js?v=2026-11-19b"></script>
 <script src="cutout.js?v=2026-11-09e"></script>
 </body>

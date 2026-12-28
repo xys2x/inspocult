@@ -1,11 +1,12 @@
 // Minimal service worker: caches the app shell so it opens instantly (and
 // still opens, mostly, offline) after the first visit. Templates, fonts and
 // ad content still need a network connection.
-const CACHE_NAME = 'inspocult-v2';
+const CACHE_NAME = 'inspocult-v3';
 const APP_SHELL = [
   'template-studio.html',
   'planner.js',
   'planner.css',
+  'get-app.js',
   'index.html',
   'manifest.json',
   'icon-192.png',
