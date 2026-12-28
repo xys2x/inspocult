@@ -185,9 +185,15 @@ $('loginForm').onsubmit = async e => { e.preventDefault(); const c = { email:$('
     else { $('pw').value = ''; $('login').close(); const next = afterLogin; afterLogin = null; await signedIn(data.session.user, !!next); if(next) next(); }
   }catch(ex){ const m = ex.message || ''; $('loginErr').textContent = /Invalid login/i.test(m) ? 'Wrong email or password.' : /already/i.test(m) ? 'There’s already an account with this email. Log in instead.' : /fetch|network/i.test(m) ? 'Can’t reach the server. Check your internet.' : m; }
   $('loginGo').disabled = false; };
-$('authBtn').onclick = async () => { if(!me) return needLogin(() => {}); if(dirty && !confirm('Your changes aren’t saved. Log out anyway?')) return; await sb.auth.signOut({ scope:'local' }); dirty = false; localStorage.removeItem(DRAFT); location.reload(); };
+function drawAcct(){ $('authBtn').hidden = !!me; $('acctBtn').hidden = !me; if(me){ $('acctLetter').textContent = (me.email || '?')[0].toUpperCase(); $('acctEmail').textContent = me.email || ''; $('acctBtn').title = me.email || ''; } }
+function acctMenu(open){ $('acctMenu').hidden = !open; $('acctBtn').setAttribute('aria-expanded', open); }
+$('authBtn').onclick = () => needLogin(() => {});
+$('acctBtn').onclick = () => acctMenu($('acctMenu').hidden);
+document.addEventListener('click', e => { if(!$('acct').contains(e.target)) acctMenu(false); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && !$('acctMenu').hidden){ acctMenu(false); $('acctBtn').focus(); } });
+$('logoutBtn').onclick = async () => { acctMenu(false); if(dirty && !confirm('Your changes aren’t saved. Log out anyway?')) return; await sb.auth.signOut({ scope:'local' }); dirty = false; localStorage.removeItem(DRAFT); location.reload(); };
 // keepEdits: they were designing before logging in, so their work wins over the saved page
-async function signedIn(user, keepEdits){ me = user; $('authBtn').textContent = 'Log out'; $('authBtn').title = user.email;
+async function signedIn(user, keepEdits){ me = user; drawAcct();
   const { data, error } = await sb.from('link_pages').select('username,data,published').maybeSingle();
   if(error){ console.warn(error); say('Couldn’t load your page. Reload to try again.'); return; }
   pageLoaded = true;
@@ -203,6 +209,7 @@ function use(d){ const b = blank(); D = { ...b, ...d, style:{ ...b.style, ...(d.
   let draft = null; try{ draft = JSON.parse(localStorage.getItem(DRAFT)); }catch(e){}
   if(window.supabase){ sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth:{ persistSession:true, autoRefreshToken:true, detectSessionInUrl:false } });
     try{ const { data:{ session } } = await sb.auth.getSession(); if(session) await signedIn(session.user, false); }catch(e){ console.warn(e); } }
+  drawAcct();
   if(draft && draft.data && (!draft.owner || (me && draft.owner === me.id))){ use(draft.data); if(draft.name) $('uname').value = draft.name; dirty = true; say('Your unsaved changes are back'); if(me) checkName(); }
 })();
 })();

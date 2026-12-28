@@ -8,13 +8,21 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="my-links.css?v=2026-12-28c">
+<link rel="stylesheet" href="my-links.css?v=2026-12-28d">
 </head>
 <body>
 <header>
   <a class="brand" href="index.html"><i></i>inspocult</a>
   <nav><a href="template-studio.html">Studio</a><a href="template-studio.html#planner">Planner</a><a href="template-studio.html#inspo">Inspo</a><a href="template-studio.html#notes">Notes</a><a class="on" aria-current="page" href="my-links.html">My links</a></nav>
-  <button type="button" id="authBtn" class="ghost">Log in</button>
+  <div class="acct" id="acct">
+    <button type="button" id="authBtn" class="ghost" hidden>Log in</button>
+    <button type="button" id="acctBtn" class="acct-chip" aria-label="Your account" aria-haspopup="true" aria-expanded="false" aria-controls="acctMenu" hidden><span id="acctLetter"></span><i></i></button>
+    <div class="acct-menu" id="acctMenu" hidden>
+      <b id="acctEmail"></b>
+      <a class="ghost" href="template-studio.html#planner">Open my planner</a>
+      <button type="button" class="ghost" id="logoutBtn">Log out</button>
+    </div>
+  </div>
 </header>
 <div class="p-head">
 <h1>My links<small>one link for everything</small></h1>
@@ -109,7 +117,7 @@
 </dialog>
 <input type="file" id="file" accept="image/*" hidden>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
-<script src="my-links.js"></script>
+<script src="my-links.js?v=2026-12-28d"></script>
 <!-- Cloudflare Web Analytics (visitor counter, no cookies) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1e15efd1121041e586e15922ea8256ab"}'></script>
 </body>
 </html>
