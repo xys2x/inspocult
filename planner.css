@@ -20,11 +20,12 @@
 .pl [hidden]{ display:none !important; }
 
 /* ---------- Studio | Planner switch (lives in the studio top bar) ---------- */
-.pl-switch{ display:inline-flex; border:1px solid var(--panel-line); border-radius:8px; overflow:hidden; background:var(--ink); }
-.pl-switch button{ background:none; border:none; padding:7px 14px; font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#8b856f; cursor:pointer; }
+.pl-switch{ flex-shrink:0; display:inline-flex; border:1px solid var(--panel-line); border-radius:8px; overflow:hidden; background:var(--ink); }
+.pl-switch button, .pl-switch a{ text-decoration:none; white-space:nowrap; background:none; border:none; padding:7px 14px; font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#8b856f; cursor:pointer; }
 .pl-switch button.on{ background:var(--gold); color:var(--ink); font-weight:500; }
 .pl-switch .due[hidden]{ display:none; }
 .pl-switch .due:not([hidden]){ display:inline-block; min-width:16px; padding:0 4px; margin-left:5px; border-radius:8px; background:var(--brand-pink); color:var(--brand-pink-text); font-size:9.5px; line-height:15px; }
+@media (min-width:861px) and (max-width:1440px){ #brand small{ display:none; } .pl-switch button, .pl-switch a{ padding-inline:11px; } }
 
 /* Planner mode: hide the studio, show the planner in the same grid row */
 #app.planner-mode{ grid-template-rows:56px minmax(0,1fr) auto; }

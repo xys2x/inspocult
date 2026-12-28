@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My links · inspocult</title>
+<meta name="theme-color" content="#1a1710">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="my-links.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><i></i>inspocult</a>
+  <nav><a href="template-studio.html">Studio</a><a href="template-studio.html#planner">Planner</a><a href="template-studio.html#inspo">Inspo</a><a class="on" aria-current="page" href="my-links.html">My links</a></nav>
+  <button type="button" id="authBtn" class="ghost">Log in</button>
+</header>
+<div class="cols">
+  <div class="controls">
+    <h1>One link for everything</h1>
+    <p class="sub">Put this link in your bio. It opens a page with all your other links.</p>
+
+    <section>
+      <h2>Your link</h2>
+      <label class="addr" for="uname"><span id="addrHost"></span><input id="uname" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="pick-a-name"></label>
+      <p class="hint" id="nameMsg" role="status">3 to 30 letters or numbers. You can use - and _ in the middle.</p>
+      <label class="check"><input type="checkbox" id="published" checked> Page is public</label>
+    </section>
+
+    <section>
+      <h2>About you</h2>
+      <div class="row top">
+        <button type="button" class="pic" id="avatarBtn"><span>Add photo</span></button>
+        <div class="grow">
+          <label class="f">Name<input id="pName" maxlength="60"></label>
+          <label class="f">Bio<textarea id="pBio" rows="3" maxlength="300"></textarea></label>
+        </div>
+      </div>
+      <div class="chips" id="avatarShape" role="group" aria-label="Photo shape"></div>
+    </section>
+
+    <section>
+      <h2>Links</h2>
+      <div id="links"></div>
+      <div class="chips"><button type="button" data-add="link">+ Link</button><button type="button" data-add="card">+ Picture link</button><button type="button" data-add="title">+ Heading</button></div>
+    </section>
+
+    <section>
+      <h2>Social icons</h2>
+      <div id="socials"></div>
+      <div class="chips" id="socialAdd"></div>
+    </section>
+
+    <section>
+      <h2>Look</h2>
+      <h3>Start from a theme</h3>
+      <div class="themes" id="themes"></div>
+      <h3>Colours</h3>
+      <div class="swatches" id="colors"></div>
+      <h3>Background</h3>
+      <div class="chips" id="pattern"></div>
+      <div class="row"><button type="button" class="ghost" id="bgBtn">Use a photo</button><button type="button" class="ghost" id="bgClear" hidden>Remove photo</button>
+        <label class="range" id="dimRow" hidden>Tint <input type="range" id="dim" min="0" max="0.9" step="0.05"><output id="dimOut"></output></label></div>
+      <h3>Buttons</h3>
+      <div class="chips" id="shape"></div>
+      <div class="chips" id="btnStyle"></div>
+      <h3>Fonts</h3>
+      <div class="row"><label class="f grow">Titles<select id="fontH"></select></label><label class="f grow">Text<select id="fontB"></select></label></div>
+    </section>
+
+    <section>
+      <h2>Stickers</h2>
+      <p class="hint">Tap one to add it, then drag it around on the preview.</p>
+      <div class="emoji" id="emoji"></div>
+      <div class="chips"><button type="button" id="stkUpload">+ Upload a picture</button><button type="button" id="stkMine">+ From my Studio stickers</button></div>
+      <div class="emoji" id="mine"></div>
+      <div id="stickers"></div>
+    </section>
+
+    <section id="statsBox" hidden>
+      <h2>Visits, last 30 days</h2>
+      <div id="stats"></div>
+    </section>
+  </div>
+
+  <aside id="aside"><div class="phone"><iframe id="pv" src="/me/#preview" title="Preview of your page"></iframe></div></aside>
+</div>
+<div class="bar">
+  <span id="status" role="status"></span>
+  <button type="button" class="ghost only-small" id="pvToggle">Preview</button>
+  <button type="button" class="ghost" id="copyBtn" hidden>Copy link</button>
+  <button type="button" class="main" id="saveBtn">Save my page</button>
+</div>
+
+<dialog id="login">
+  <form id="loginForm">
+    <h2 id="loginTitle">Log in to save</h2>
+    <p class="hint">It’s the same free account as the Planner.</p>
+    <label class="f">Email<input type="email" id="email" autocomplete="email" required></label>
+    <label class="f">Password<input type="password" id="pw" autocomplete="current-password" minlength="8" required></label>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button class="main" id="loginGo">Log in</button>
+    <button type="button" class="linkish" id="loginSwap">New here? Create an account</button>
+    <a class="linkish" href="template-studio.html#planner">Forgot password?</a>
+    <button type="button" class="linkish" id="loginClose">Not now</button>
+  </form>
+</dialog>
+<input type="file" id="file" accept="image/*" hidden>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
+<script src="my-links.js"></script>
+</body>
+</html>

@@ -524,6 +524,15 @@ async function deleteAccount(){
       if(rmErr) throw rmErr;
       if(files.length < 100) break;
     }
+    // photos on their public "My links" page (the page itself goes with the login)
+    for(;;){
+      const { data:files, error } = await sb.storage.from('link-images').list(uid, { limit:100 });
+      if(error) throw error;
+      if(!files || !files.length) break;
+      const { error:rmErr } = await sb.storage.from('link-images').remove(files.map(f => `${uid}/${f.name}`));
+      if(rmErr) throw rmErr;
+      if(files.length < 100) break;
+    }
     // 2) posts, settings and the login itself
     step('Deleting account…');
     const { error } = await sb.rpc('delete_my_account');
@@ -698,7 +707,8 @@ function injectUI(){
   $('#brand').insertAdjacentHTML('afterend', `<div class="pl-switch" id="plSwitch">
     <button data-tab="studio" class="on">Studio</button>
     <button data-tab="planner">Planner<span class="due" id="plDue" hidden></span></button>
-    <button data-tab="inspo">Inspo</button></div>`);
+    <button data-tab="inspo">Inspo</button>
+    <a href="my-links.html" target="_blank" title="One page with all your links, for your bio">My links</a></div>`);
   $('#topbar').insertAdjacentHTML('beforeend', `<div class="pl acct" id="plAccount"></div>`);
   const aspectGroup = $('#aspect') && $('#aspect').closest('.top-group'); if(aspectGroup) aspectGroup.classList.add('studio-only');
 
