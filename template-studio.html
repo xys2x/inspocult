@@ -256,8 +256,6 @@
 /* ---------- frame size in the right bar ---------- */
   #right select#aspect{ width:100%; }
   /* ---------- undo / redo / clear in the top bar ---------- */
-  .getapp-btn{ border-color:var(--brand-pink); color:var(--brand-pink); font-weight:600; }
-  .getapp-btn:hover{ background:rgba(255,209,220,.12); border-color:#ffe0e8; color:#ffe0e8; }
   #historyBar{ gap:6px; }
   #historyBar .hist-btn{ background:var(--gold); color:#3a2f0b; border-color:var(--gold); font-weight:700; font-size:11.5px; padding:7px 12px; }
   #historyBar .hist-btn:hover:not(:disabled){ background:var(--gold-dim); border-color:var(--gold-dim); color:#3a2f0b; }
@@ -378,7 +376,6 @@
   <div id="topbar">
     <a id="brand" href="index.html" title="Back to the inspocult home page"><span class="dot"></span>inspocult <small>easy template studio</small></a>
     <div id="trialBadge" class="top-group" style="display:none;"></div>
-    <button type="button" class="btn small getapp-btn" data-getapp hidden title="Install inspocult on this phone or computer — free">⬇ Get the app</button>
     <div class="spacer"></div>
     <div class="top-group studio-only" id="historyBar">
       <button class="btn small hist-btn" id="undoBtn" title="Undo (⌘Z)" disabled>↶ Undo</button>
@@ -4130,16 +4127,7 @@ function setExportingUI(on){
   ['expPng','expJpg','expGif','expMp4'].forEach(id=>document.getElementById(id).disabled = on);
 }
 
-const EXT_MIME = { png:'image/png', jpg:'image/jpeg', jpeg:'image/jpeg', gif:'image/gif', mp4:'video/mp4', webm:'video/webm', mov:'video/quicktime', zip:'application/zip' };
 function download(url, filename){
-  // installed on iPhone: links can't download there, so offer the Save / Share sheet instead
-  if(window.inspocultApp && inspocultApp.standalone && inspocultApp.isIOS && window.inspocultSaveSheet){
-    fetch(url).then(r => r.blob()).then(b => {
-      const ext = (filename.split('.').pop() || '').toLowerCase();
-      inspocultSaveSheet([new File([b], filename, { type: b.type || EXT_MIME[ext] || 'application/octet-stream' })]);
-    });
-    return;
-  }
   const a = document.createElement('a');
   a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
 }
@@ -4556,7 +4544,6 @@ function exportAllSlides(kind){
           setStatus(`${files.length} slides ready${mix} — pick “Save Images” to put them in Photos.`);
         }catch(err){
           if(err && err.name==='AbortError') setStatus('Cancelled.');
-          else if(window.inspocultSaveSheet){ inspocultSaveSheet(asFiles, { title:`${files.length} slides ready ✓` }); setStatus(`${files.length} slides ready${mix} — tap Save.`); }
           else { download(URL.createObjectURL(makeZip(files)), 'inspocult-carousel.zip'); setStatus(`${files.length} slides saved as a ZIP${mix}.`); }
         }
         return;
@@ -4766,7 +4753,6 @@ if('serviceWorker' in navigator){
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
-<script src="get-app.js?v=2026-11-19a"></script>
 <script src="planner.js?v=2026-11-19b"></script>
 <script src="cutout.js?v=2026-11-09e"></script>
 </body>
