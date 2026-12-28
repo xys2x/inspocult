@@ -244,7 +244,7 @@ const LAST_USER_KEY = 'inspocult-last-user';
 function setSync(state, msg=''){
   syncState = state; syncMsg = msg;
   const label = { idle:'', syncing:'Syncing…', synced:'✓ Synced', offline:'Offline · saved on this computer', setup:'Cloud not set up yet', error:'Sync problem' }[state] || '';
-  ['#plSync', '#insSync'].forEach(sel => { const el = $(sel); if(el){ el.textContent = label; el.className = 'sync-pill ' + state; el.title = msg || label; } });
+  ['#plSync', '#insSync', '#notesSync'].forEach(sel => { const el = $(sel); if(el){ el.textContent = label; el.className = 'sync-pill ' + state; el.title = msg || label; } });
   const dot = $('#plAcctDot'); if(dot) dot.className = 'acct-dot ' + state;
   const line = $('#plAcctSync'); if(line) line.textContent = msg || label || 'Up to date';
 }
@@ -472,7 +472,7 @@ function onSignedOut(){
   reminders = { emailReminders:true, leadMin:0 };
   me = null; selId = null; oldPosts = { ig:[], tt:[] };
   rememberUser(null); setSync('idle'); renderAccount();
-  if(inPlanner() || inInspo()) switchTab('studio');
+  if(inPlanner() || inInspo() || inNotes()) switchTab('studio');
   updateDueBadge(); notifyStickers();
 }
 
@@ -708,6 +708,7 @@ function injectUI(){
     <button data-tab="studio" class="on">Studio</button>
     <button data-tab="planner">Planner<span class="due" id="plDue" hidden></span></button>
     <button data-tab="inspo">Inspo</button>
+    <button data-tab="notes">Notes</button>
     <a href="my-links.html" target="_blank" title="One page with all your links, for your bio">My links</a></div>`);
   $('#topbar').insertAdjacentHTML('beforeend', `<div class="pl acct" id="plAccount"></div>`);
   const aspectGroup = $('#aspect') && $('#aspect').closest('.top-group'); if(aspectGroup) aspectGroup.classList.add('studio-only');
@@ -723,13 +724,19 @@ function injectUI(){
     </div>
     <div class="ins-body">
       <div class="view" id="insView"></div>
-      <aside class="ins-side">
-        <div class="sticky" id="insSticky" data-mode="list">
+    </div>
+  </div>`);
+  $('#main').insertAdjacentHTML('afterend', `<div id="notes" class="pl">
+    <div class="p-head">
+      <div class="p-title">Notes<small>jot it down · tick it off</small></div>
+      <span class="sync-pill" id="notesSync"></span>
+    </div>
+    <div class="notes-body">
+      <div class="notes-wrap" id="insSticky" data-mode="list">
+        <div class="memo-tabs"><button type="button" data-mm="list">☑ to-do</button><button type="button" data-mm="note">✎ note</button></div>
+        <div class="sticky todo">
           <span class="sticky-tape"></span>
-          <div class="sticky-top">
-            <div class="sticky-head">remember ✎</div>
-            <div class="memo-tabs"><button type="button" data-mm="list">☑ to-do</button><button type="button" data-mm="note">✎ note</button></div>
-          </div>
+          <div class="sticky-head">to do ☑</div>
           <div class="memo-list" id="memoList">
             <div class="memo-prog" id="memoProg">
               <div class="memo-prog-txt"><b id="memoProgNum">0 of 0 done</b></div>
@@ -737,14 +744,18 @@ function injectUI(){
               <div class="memo-prog-msg" id="memoProgMsg"></div>
             </div>
             <ul class="memo-items" id="memoTodo"></ul>
-            <input type="text" class="memo-new" id="memoNew" placeholder="+ add something to do" maxlength="200" enterkeyhint="done">
+            <input type="text" class="memo-new" id="memoNew" aria-label="Add something to do" placeholder="+ add something to do" maxlength="200" enterkeyhint="done">
             <div class="memo-done-h" id="memoDoneH">done ✓</div>
             <ul class="memo-items done" id="memoDone"></ul>
           </div>
-          <textarea id="insMemo" spellcheck="true" placeholder="things to remember for later…&#10;&#10;golden hour is at 17:40&#10;ask Ana to take the photo"></textarea>
-          <div class="sticky-foot" id="insMemoState">saved to your account</div>
         </div>
-      </aside>
+        <div class="sticky free">
+          <span class="sticky-tape"></span>
+          <div class="sticky-head">remember ✎</div>
+          <textarea id="insMemo" aria-label="Things to remember" spellcheck="true" placeholder="things to remember for later…&#10;&#10;golden hour is at 17:40&#10;ask Ana to take the photo"></textarea>
+        </div>
+        <div class="sticky-foot" id="insMemoState">saved to your account</div>
+      </div>
     </div>
   </div>`);
   $('#main').insertAdjacentHTML('afterend', `<div id="planner" class="pl">
@@ -776,8 +787,8 @@ function injectUI(){
 
   document.body.insertAdjacentHTML('beforeend', `
   <div class="pl-scrim pl" id="plLoginScrim"><div class="modal login-modal">
-    <h3>Your content planner</h3>
-    <p>Log in to plan your posts. Everything syncs to your account, so you can pick up where you left off on any computer.</p>
+    <h3>Your free account</h3>
+    <p>Log in to plan your posts, save inspo and keep notes. Everything syncs to your account, so you can pick up where you left off on any device.</p>
     <div class="seg" id="plLoginTabs" style="width:100%"><button data-lm="login" class="on" style="flex:1">Log in</button><button data-lm="signup" style="flex:1">Create account</button></div>
     <form id="plLoginForm" class="login-form" novalidate>
       <label>Email<input type="email" id="plEmail" autocomplete="email" required></label>
@@ -788,7 +799,7 @@ function injectUI(){
       <div class="hint ok" id="plLoginMsg"></div>
       <div class="modal-foot"><button type="button" class="btn" data-close>Not now</button><button type="submit" class="btn primary" id="plLoginGo">Log in</button></div>
     </form>
-    <p class="fine">The studio stays free to use without an account. Your account only stores your planner: post details and small preview images.</p>
+    <p class="fine">The studio stays free to use without an account. Your account stores your post details, inspo, notes, stickers, links page and small preview images.</p>
   </div></div>
 
   <div class="pl-scrim pl" id="plNewPwScrim"><div class="modal login-modal">
@@ -889,19 +900,22 @@ function injectUI(){
 }
 
 // ---------- tabs ----------
-function switchTab(t){   // 'studio' | 'planner' | 'inspo'
-  if((t==='planner' || t==='inspo') && !me){ requireLogin(() => switchTab(t)); return; }
+function switchTab(t){   // 'studio' | 'planner' | 'inspo' | 'notes'
+  if(t!=='studio' && !me){ requireLogin(() => switchTab(t)); return; }
   $$('#plSwitch button').forEach(b => b.classList.toggle('on', b.dataset.tab===t));
   const app = $('#app');
   app.classList.toggle('planner-mode', t!=='studio');   // hides the studio (name kept: the studio's shortcuts check it)
   app.classList.toggle('tab-planner', t==='planner');
   app.classList.toggle('tab-inspo', t==='inspo');
+  app.classList.toggle('tab-notes', t==='notes');
   if(t==='planner'){ render(); pullAll(); }
   else if(t==='inspo'){ renderInspo(); pullAll(); }
+  else if(t==='notes'){ renderMemo(); pullAll(); }
   else { requestAnimationFrame(()=>{ try{ fitStage(); draw(); }catch(e){} }); }
 }
 const inPlanner = () => $('#app').classList.contains('tab-planner');
 const inInspo = () => $('#app').classList.contains('tab-inspo');
+const inNotes = () => $('#app').classList.contains('tab-notes');
 
 function updateDueBadge(){
   const k = iso(today()), n = mine().filter(p => p.date===k && p.status!=='posted').length;
@@ -1628,9 +1642,9 @@ function bindGlobal(){
   // keep data fresh: back online → send changes; return to the tab → fetch changes from other devices
   window.addEventListener('online', () => { pushAll(); pullAll(true); });
   window.addEventListener('offline', () => me && setSync('offline', 'You’re offline. Changes are saved on this computer and will sync when you’re back online.'));
-  window.addEventListener('focus', () => { if(me && (inPlanner() || inInspo())) pullAll(); });
+  window.addEventListener('focus', () => { if(me && (inPlanner() || inInspo() || inNotes())) pullAll(); });
   document.addEventListener('visibilitychange', () => { if(document.visibilityState==='hidden' && me) pushAll(); });
-  setInterval(() => { updateDueBadge(); if(me && (inPlanner() || inInspo()) && document.visibilityState==='visible') pullAll(); }, 60*1000);
+  setInterval(() => { updateDueBadge(); if(me && (inPlanner() || inInspo() || inNotes()) && document.visibilityState==='visible') pullAll(); }, 60*1000);
 }
 
 // =========================================================================
@@ -1672,8 +1686,8 @@ window.plStickers = {
 
 function renderInspo(){
   notifyStickers();
+  if(inNotes() && me) renderMemo();
   if(!inInspo() || !me) return;
-  renderMemo();
   const all = inspos().sort((a,b) => (b.created||0) - (a.created||0));
   const todo = all.filter(p => p.status!=='done'), done = all.filter(p => p.status==='done');
   const list = inspoFilter==='todo' ? todo : inspoFilter==='done' ? done : all;
@@ -1754,7 +1768,7 @@ function setMyVersion(slide){
   toast(`Your version is added ✓ ${HOVER ? 'Hover over' : 'Tap'} the picture to see it`);
 }
 
-// ---- sticky note ("remember"): a to-do checklist + a free note ----
+// ---- Notes tab: a to-do checklist + a free note (side by side; one at a time on phones) ----
 // Both live in the one synced `note` text: checklist lines are "[ ] thing" / "[x] thing",
 // every other line is the free note. Old notes keep working as plain notes.
 const memoRec = () => owned().filter(p => p.kind==='memo').sort((a,b) => (b.updatedAt||0) - (a.updatedAt||0))[0];
@@ -1905,6 +1919,7 @@ async function boot(){
   // links like template-studio.html#planner (from the home page) open straight on the Planner
   if(location.hash === '#planner') switchTab('planner');
   if(location.hash === '#inspo') switchTab('inspo');
+  if(location.hash === '#notes') switchTab('notes');
 }
 boot();
 })();
